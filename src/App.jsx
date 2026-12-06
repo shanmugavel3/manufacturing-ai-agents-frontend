@@ -218,7 +218,7 @@ function LoginPage({ onLogin, dark, setDark }) {
               </div>
 
               <div className="login-field">
-                <label>Password / Security Token</label>
+                <label>Password / Security Token </label>
                 <input
                   type="password"
                   value={password}
