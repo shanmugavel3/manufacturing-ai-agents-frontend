@@ -1,0 +1,118 @@
+/* Manufacturing AI Intelligence Hub — layered on the AG-07 design system (quality-intelligence.css). */
+.hub.ag07-workspace { grid-template-columns: 222px minmax(0, 1fr); }
+.hub .ag07-sidebar { gap: 0; }
+.hub .ag07-nav-caption { display: flex; align-items: center; justify-content: space-between; }
+.hub .ag07-nav-caption em { font-style: normal; color: rgba(255, 255, 255, .62); letter-spacing: .06em; }
+.hub-user { display: grid; gap: 5px; margin-top: 12px; padding: 9px; border-radius: 9px; background: #142039; font-size: 11px; }
+.hub-user label { color: rgba(255, 255, 255, .63); font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.hub .hub-user select, .hub .hub-user input { width: 100%; background: #142039; color: #fff; border-color: rgba(20, 32, 57, .79); font-size: 11.5px; }
+.hub-user small { color: rgba(255, 255, 255, .69) !important; }
+.hub-live { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; color: var(--secondary); font-weight: 600; }
+.hub-live::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: rgba(20, 32, 57, .4); }
+.hub-live.hub-on::before { background: rgba(20, 32, 57, .68); box-shadow: 0 0 0 3px rgba(20, 32, 57, .18); }
+.hub-bell { position: relative; }
+.hub-bell b { position: absolute; top: -6px; right: -6px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #E0611F; color: #142039; font-size: 10px; line-height: 17px; }
+
+.hub-kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.hub-charts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.hub-charts.hub-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hub-chart { height: 210px; font-size: 10px; }
+.hub-filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
+.hub-filters label { display: grid; gap: 3px; font-size: 10.5px; font-weight: 650; color: var(--secondary); }
+.hub-split { display: grid; grid-template-columns: minmax(280px, .9fr) minmax(0, 2fr); gap: 10px; align-items: start; }
+
+.hub-state { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: 100px; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; }
+.hub-state::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.hub-state-RUN { color: rgba(20, 32, 57, .78); background: rgba(20, 32, 57, .06); }
+.hub-state-IDLE { color: rgba(20, 32, 57, .71); background: rgba(20, 32, 57, .06); }
+.hub-state-DOWN { color: #fff; background: #E0611F; }
+.hub-state-UNKNOWN { color: rgba(20, 32, 57, .67); background: repeating-linear-gradient(45deg, rgba(20, 32, 57, .07), rgba(20, 32, 57, .07) 5px, rgba(20, 32, 57, .03) 5px, rgba(20, 32, 57, .03) 10px); border: 1px dashed rgba(20, 32, 57, .34); }
+.hub-risk-Low { color: rgba(20, 32, 57, .83); background: rgba(20, 32, 57, .06); }
+.hub-risk-Medium { color: rgba(20, 32, 57, .83); background: rgba(224, 97, 31, .18); }
+.hub-risk-High { color: rgba(20, 32, 57, .84); background: rgba(224, 97, 31, .23); }
+.hub-risk-Critical { color: #fff; background: #E0611F; }
+
+.hub-machines { display: grid; grid-template-columns: repeat(auto-fill, minmax(232px, 1fr)); gap: 10px; }
+.hub-machine { display: grid; gap: 7px; padding: 11px; border: 1px solid var(--border); border-radius: 11px; background: var(--panel); text-align: left; color: var(--text); cursor: pointer; }
+.hub-machine:hover { border-color: #E0611F; }
+.hub-machine.hub-DOWN { border-color: rgba(224, 97, 31, .53); box-shadow: inset 3px 0 0 #E0611F; }
+.hub-machine.hub-UNKNOWN { box-shadow: inset 3px 0 0 rgba(20, 32, 57, .34); }
+.hub-machine header { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.hub-machine header strong { font-family: var(--display); font-size: 15px; }
+.hub-machine dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; margin: 0; font-size: 11px; }
+.hub-machine dt { color: var(--secondary); font-size: 9.5px; text-transform: uppercase; letter-spacing: .05em; }
+.hub-machine dd { margin: 0; font-weight: 650; }
+.hub-sensor-out { color: #E0611F; }
+.hub-na { color: rgba(20, 32, 57, .47); font-weight: 500; font-style: italic; }
+
+.hub-agents { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.hub-agent header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.hub-agent h2 { display: flex; align-items: center; gap: 8px; }
+.hub-counters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 8px 0; }
+.hub-counters div { padding: 7px; border-radius: 8px; background: rgba(20, 32, 57, .04); }
+.hub-counters strong { display: block; font-family: var(--display); font-size: 17px; }
+.hub-counters span { font-size: 9.5px; color: var(--secondary); text-transform: uppercase; letter-spacing: .04em; }
+.hub-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+.hub-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.hub-tags code { padding: 1px 7px; border-radius: 5px; background: rgba(20, 32, 57, .045); font-size: 10.5px; }
+.hub pre { white-space: pre-wrap; font-size: 11px; background: rgba(20, 32, 57, .04); padding: 9px; border-radius: 8px; max-height: 260px; overflow: auto; }
+
+.hub-feed { display: grid; gap: 4px; max-height: 70vh; overflow: auto; margin: 0; padding: 0; list-style: none; }
+.hub-feed li { display: grid; grid-template-columns: 74px 92px 112px minmax(0, 1fr); gap: 8px; align-items: baseline; padding: 6px 8px; border-radius: 7px; background: var(--panel-soft); font-size: 11.5px; }
+.hub-feed li.hub-warning { background: rgba(224, 97, 31, .08); }
+.hub-feed li.hub-error { background: rgba(224, 97, 31, .11); }
+.hub-feed time { color: var(--secondary); font-variant-numeric: tabular-nums; }
+.hub-agent-chip { font-weight: 700; font-size: 10.5px; }
+.hub-agent-chip.hub-AG-06 { color: rgba(20, 32, 57, .75); }
+.hub-agent-chip.hub-AG-07 { color: #E0611F; }
+.hub-agent-chip.hub-MASTER { color: rgba(20, 32, 57, .69); }
+.hub-agent-chip.hub-PRODUCTION { color: rgba(20, 32, 57, .82); }
+.hub-agent-chip.hub-LOGISTICS { color: #E0611F; }
+.hub-agent-chip.hub-PROCUREMENT { color: rgba(20, 32, 57, .71); }
+.hub-agent-chip.hub-SALES { color: rgba(20, 32, 57, .67); }
+.hub-actions-panel { display: grid; gap: 8px; margin-top: 12px; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel-soft); }
+.hub-draft { white-space: pre-wrap; margin: 0; padding: 10px; border-radius: 8px; background: var(--panel); font: inherit; }
+
+.hub-list { display: grid; gap: 6px; }
+.hub-list button { display: grid; gap: 3px; width: 100%; padding: 9px 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--panel); color: var(--text); text-align: left; cursor: pointer; }
+.hub-list button:hover, .hub-list button[aria-pressed=true] { border-color: #E0611F; background: rgba(224, 97, 31, .08); }
+.hub-list button div { display: flex; justify-content: space-between; gap: 6px; align-items: center; }
+.hub-caveats { margin: 6px 0 0; padding-left: 18px; }
+.hub-caveats li { margin: 3px 0; }
+
+.hub-drawer-backdrop { position: fixed; inset: 0; z-index: 40; background: rgba(20, 32, 57, .38); display: flex; justify-content: flex-end; }
+.hub-drawer { width: min(860px, 100%); height: 100%; overflow: auto; padding: 18px; background: var(--page); display: grid; gap: 10px; align-content: start; }
+.hub-drawer > header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.hub-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.hub-actions textarea { flex: 1 1 260px; min-height: 34px; }
+.hub-blocked { padding: 9px 12px; border-radius: 9px; background: #142039; color: rgba(255, 255, 255, .85); display: flex; gap: 8px; align-items: flex-start; }
+.hub-blocked svg { color: rgba(255, 255, 255, .62); flex: 0 0 auto; }
+.hub-scenarios { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.hub-scenarios article { display: grid; gap: 6px; align-content: space-between; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--panel); }
+.hub-matrix td, .hub-matrix th { text-align: center; }
+.hub-matrix td:first-child, .hub-matrix th:first-child { text-align: left; }
+.hub-yes { color: rgba(20, 32, 57, .78); font-weight: 800; }
+.hub-toast { position: fixed; right: 18px; bottom: 18px; z-index: 50; max-width: 420px; padding: 10px 14px; border-radius: 10px; background: #142039; color: #fff; box-shadow: 0 10px 30px rgba(20, 32, 57, .25); font-size: 12px; }
+.hub-toast.hub-bad { background: #142039; }
+
+@media (max-width: 1200px) { .hub-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); } .hub-charts.hub-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) {
+  .hub-charts, .hub-charts.hub-three, .hub-agents, .hub-split { grid-template-columns: minmax(0, 1fr); }
+  .hub-counters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hub-feed li { grid-template-columns: 64px 50px minmax(0, 1fr); }
+  .hub-feed li > :nth-child(3) { display: none; }
+}
+@media (max-width: 590px) { .hub-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ------------------------------------------------------------------ top progress bar and refresh states */
+.ag07-main { position: relative; }
+.hub-progress { position: sticky; top: 0; z-index: 30; height: 3px; margin: -3px 0 0; overflow: hidden; opacity: 0;
+  transition: opacity .2s ease; pointer-events: none; }
+.hub-progress::before { content: ""; position: absolute; inset: 0; width: 40%; border-radius: 3px;
+  background: linear-gradient(90deg, transparent, var(--brand-purple, #E0611F), #0E9C86, transparent); animation: hub-progress 1.1s ease-in-out infinite; }
+.hub-progress-on { opacity: 1; transition-delay: .15s; }
+@keyframes hub-progress { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+.hub-retry { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+@media (prefers-reduced-motion: reduce) {
+  .hub-progress::before { animation-duration: 3s; }
+}

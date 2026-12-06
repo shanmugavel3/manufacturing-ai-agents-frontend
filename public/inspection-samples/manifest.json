@@ -1,0 +1,249 @@
+{
+  "references": [
+    {
+      "id": "midframe",
+      "label": "Smartphone middle frame",
+      "file": "midframe_golden.png",
+      "station": "CNC-01 / CNC-02",
+      "machines": [
+        "cnc-01",
+        "cnc-02"
+      ],
+      "process": "CNC machining",
+      "checks": [
+        "Wall thickness",
+        "Edge chamfer",
+        "Antenna gap",
+        "Surface finish"
+      ]
+    },
+    {
+      "id": "backcover",
+      "label": "Back cover",
+      "file": "backcover_golden.png",
+      "station": "IMM-03",
+      "machines": [
+        "imm-03"
+      ],
+      "process": "Injection moulding (polycarbonate)",
+      "checks": [
+        "Warp / flatness",
+        "Short shot",
+        "Flow marks",
+        "Camera-island cracks"
+      ]
+    },
+    {
+      "id": "lens",
+      "label": "Camera lens cover",
+      "file": "lens_golden.png",
+      "station": "IMM-04",
+      "machines": [
+        "imm-04"
+      ],
+      "process": "Optical moulding",
+      "checks": [
+        "Particles",
+        "Scratches",
+        "AR coating",
+        "Edge chips"
+      ]
+    },
+    {
+      "id": "pcb",
+      "label": "Main logic board (PCBA)",
+      "file": "pcb_golden.png",
+      "station": "AOI-01 (ST-SMT-030)",
+      "machines": [
+        "aoi-01"
+      ],
+      "process": "SMT placement + AOI",
+      "checks": [
+        "Missing parts",
+        "Solder bridges",
+        "Tombstoning",
+        "Contamination"
+      ]
+    },
+    {
+      "id": "antenna",
+      "label": "5G antenna module",
+      "file": "antenna_golden.png",
+      "station": "TST-01 (ST-TST-010)",
+      "machines": [
+        "tst-01"
+      ],
+      "process": "RF module test",
+      "checks": [
+        "Flex tears",
+        "Shield can present",
+        "Solder voids",
+        "Contamination"
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "file": "midframe_defect_scratch.png",
+      "reference": "midframe",
+      "label": "Surface scratch",
+      "expected": [
+        "Scratch on main plate"
+      ]
+    },
+    {
+      "file": "midframe_defect_missing_bracket.png",
+      "reference": "midframe",
+      "label": "Missing bracket & screw",
+      "expected": [
+        "Camera bracket missing",
+        "Screw missing"
+      ]
+    },
+    {
+      "file": "midframe_defect_dent_burr.png",
+      "reference": "midframe",
+      "label": "Edge dent & burr",
+      "expected": [
+        "Dent on left rail",
+        "Burr on wall"
+      ]
+    },
+    {
+      "file": "midframe_defect_stain_crack.png",
+      "reference": "midframe",
+      "label": "Stain & hairline crack",
+      "expected": [
+        "Adhesive stain",
+        "Hairline crack"
+      ]
+    },
+    {
+      "file": "midframe_defect_multiple.png",
+      "reference": "midframe",
+      "label": "Multiple defects",
+      "expected": [
+        "Scratch",
+        "Missing bracket",
+        "Dent",
+        "Stain"
+      ]
+    },
+    {
+      "file": "backcover_defect_scratch.png",
+      "reference": "backcover",
+      "label": "Surface scratch",
+      "expected": [
+        "Scratch on cover"
+      ]
+    },
+    {
+      "file": "backcover_defect_short_shot.png",
+      "reference": "backcover",
+      "label": "Short shot (corner)",
+      "expected": [
+        "Incomplete fill at corner"
+      ]
+    },
+    {
+      "file": "backcover_defect_flow_mark.png",
+      "reference": "backcover",
+      "label": "Flow marks",
+      "expected": [
+        "Flow lines near gate"
+      ]
+    },
+    {
+      "file": "backcover_defect_crack.png",
+      "reference": "backcover",
+      "label": "Camera-island crack",
+      "expected": [
+        "Crack at camera island"
+      ]
+    },
+    {
+      "file": "lens_defect_particle.png",
+      "reference": "lens",
+      "label": "Particles on lens",
+      "expected": [
+        "Dust / particles"
+      ]
+    },
+    {
+      "file": "lens_defect_scratch.png",
+      "reference": "lens",
+      "label": "Lens scratch",
+      "expected": [
+        "Scratch across lens"
+      ]
+    },
+    {
+      "file": "lens_defect_coating.png",
+      "reference": "lens",
+      "label": "Coating defect",
+      "expected": [
+        "AR coating ring"
+      ]
+    },
+    {
+      "file": "lens_defect_edge_chip.png",
+      "reference": "lens",
+      "label": "Edge chip",
+      "expected": [
+        "Chipped edge"
+      ]
+    },
+    {
+      "file": "pcb_defect_multiple.png",
+      "reference": "pcb",
+      "label": "Multiple defects",
+      "expected": [
+        "Missing RF chip",
+        "Scratch",
+        "Solder bridge",
+        "Contamination"
+      ]
+    },
+    {
+      "file": "pcb_defect_missing.png",
+      "reference": "pcb",
+      "label": "Missing component",
+      "expected": [
+        "Missing RF chip"
+      ]
+    },
+    {
+      "file": "pcb_defect_bridge.png",
+      "reference": "pcb",
+      "label": "Solder bridges",
+      "expected": [
+        "Solder bridge ×2"
+      ]
+    },
+    {
+      "file": "antenna_defect_flex_tear.png",
+      "reference": "antenna",
+      "label": "Flex cable tear",
+      "expected": [
+        "Tear in flex"
+      ]
+    },
+    {
+      "file": "antenna_defect_missing_shield.png",
+      "reference": "antenna",
+      "label": "Missing shield can",
+      "expected": [
+        "RF shield missing"
+      ]
+    },
+    {
+      "file": "antenna_defect_solder_void.png",
+      "reference": "antenna",
+      "label": "Solder void & contamination",
+      "expected": [
+        "Solder void",
+        "Contamination"
+      ]
+    }
+  ]
+}
