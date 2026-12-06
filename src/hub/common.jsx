@@ -2,10 +2,10 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, us
 import { X } from 'lucide-react';
 import { Badge, Spinner } from '../QualityIntelligence.jsx';
 
-const configured = (import.meta.env.VITE_API_URL || 'http://localhost:8080/api').trim().replace(/\/+$/, '');
-export const API_ROOT = configured.endsWith('/api') ? configured : `${configured}/api`;
-export const HUB = `${API_ROOT}/hub`;
-export const WS_URL = `${HUB.replace(/^http/, 'ws')}/ws`;
+import { API_ROOT, HUB_API, WS_URL, apiFetch } from '../services/api.js';
+
+export { API_ROOT, WS_URL };
+export const HUB = HUB_API;
 
 // In-flight request counter behind the top progress bar. Background live refreshes pass `quiet: true`
 // so the bar does not flash every few seconds; first loads, filter changes, actions and manual refreshes show it.
@@ -47,7 +47,7 @@ async function rawRequest(path, options, token) {
     headers['Content-Type'] = 'application/json';
     options = { ...options, body: JSON.stringify(options.body) };
   }
-  const response = await fetch(`${HUB}${path}`, { ...options, headers });
+  const response = await apiFetch(`${HUB}${path}`, { ...options, headers });
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
     const message = Array.isArray(error.detail) ? error.detail.map(item => item.msg).join('. ') : error.detail;

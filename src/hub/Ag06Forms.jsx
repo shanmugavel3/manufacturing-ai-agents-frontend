@@ -4,6 +4,7 @@
 import { cloneElement, isValidElement, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Badge, Metric, Panel, Table } from '../QualityIntelligence.jsx';
 import { Drawer, HUB, Loading, Priority, State, Status, fmt, useHub, useResource } from './common.jsx';
+import { apiFetch } from '../services/api.js';
 
 // ------------------------------------------------------------------------------------------- helpers
 export const localNow = (minutesAgo = 0) => {
@@ -124,7 +125,7 @@ export function AttachmentLinks({ files }) {
   if (!files?.length) return <span className="hub-na">—</span>;
   const download = async file => {
     try {
-      const response = await fetch(`${HUB}/attachments/${file.id}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
+      const response = await apiFetch(`${HUB}/attachments/${file.id}`, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
       if (!response.ok) throw new Error(`Download failed (${response.status})`);
       const url = URL.createObjectURL(await response.blob());
       const link = Object.assign(document.createElement('a'), { href: url, download: file.filename });

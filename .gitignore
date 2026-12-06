@@ -3,19 +3,20 @@ node_modules/
 .pnp
 .pnp.js
 
-# Production build artifacts
+# Production build output (Azure builds it from source)
 dist/
 dist-ssr/
 build/
 
-# Local environment files
+# Local environment overrides and secrets.
+# .env.development, .env.production and .env.example ARE committed: they hold only public, non-secret values.
 .env
 .env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*.local
 *.local
-!.env.example
+*.pem
+*.key
+secrets.*
 
 # Logs
 npm-debug.log*
@@ -45,60 +46,9 @@ lerna-debug.log*
 ehthumbs.db
 Thumbs.db
 
-# Testing and coverage
+# Testing, coverage and caches
 coverage/
 .nyc_output/
-
-# Vite & build caches
-.vite/
-.eslintcache
-*.tsbuildinfo
-
-dist-ssr/
-build/
-
-# Local environment files
-.env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-*.local
-!.env.example
-
-# Logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
-*.log
-
-# Editor & IDE directories
-.vscode/
-.idea/
-*.sublime-project
-*.sublime-workspace
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-
-# OS generated files
-.DS_Store
-.DS_Store?
-._*
-.Spotlight-V100
-.Trashes
-ehthumbs.db
-Thumbs.db
-
-# Testing and coverage
-coverage/
-.nyc_output/
-
-# Vite & build caches
 .vite/
 .eslintcache
 *.tsbuildinfo

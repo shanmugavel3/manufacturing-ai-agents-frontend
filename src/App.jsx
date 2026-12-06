@@ -19,14 +19,9 @@ import {
   Package, ListChecks, Ruler, Thermometer, TrendingDown, Minus, PieChart as PieChartIcon, Upload, PencilLine,
   MousePointer2, Square, Circle, ArrowUpRight, Pencil, MapPin, Undo2, Download, History
 } from 'lucide-react';
+import { API_ROOT } from './services/api.js';
 
-const getApiBase = () => {
-  const envUrl = import.meta.env.VITE_API_URL || 'http://localhost:8080/api';
-  const clean = envUrl.trim().replace(/\/+$/, '');
-  return clean.endsWith('/api') ? clean : `${clean}/api`;
-};
-
-const API = getApiBase();
+const API = API_ROOT;   // shared backend address (src/services/api.js)
 const nav = [
   ['Quality overview', Activity],
   ['Live Shop-Floor', Radio],

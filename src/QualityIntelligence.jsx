@@ -7,9 +7,9 @@ import { Area, AreaChart, CartesianGrid, ReferenceLine, ResponsiveContainer, Too
 import './quality-intelligence.css';
 import './hub.css';
 import './hub-theme.css';
+import { QUALITY_API, apiFetch } from './services/api.js';
 
-const configuredApi = (import.meta.env.VITE_API_URL || 'http://localhost:8080/api').trim().replace(/\/+$/, '');
-const api = `${configuredApi.endsWith('/api') ? configuredApi : `${configuredApi}/api`}/ag07`;
+const api = QUALITY_API;
 export const number = value => Number(value).toLocaleString();
 export const percent = value => value == null ? '—' : `${value.toFixed(2)}%`;
 export const moment = value => value ? new Date(value).toLocaleString() : 'Unavailable';
@@ -32,7 +32,7 @@ const pages = [
 async function request(path, options = {}, token = '') {
   const headers = { ...options.headers };
   if (token) headers.Authorization = `Bearer ${token}`;
-  const response = await fetch(`${api}${path}`, { ...options, headers });
+  const response = await apiFetch(`${api}${path}`, { ...options, headers });
   if (!response.ok) {
     const error = await response.json().catch(() => ({}));
     const message = Array.isArray(error.detail) ? error.detail.map(item => item.msg).join('. ') : error.detail;
