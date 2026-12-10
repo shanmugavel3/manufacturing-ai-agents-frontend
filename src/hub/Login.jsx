@@ -91,10 +91,10 @@ export function LoginPage({ onLogin }) {
           <b>{picked.full_name}</b><span>{picked.department}</span>
           <small>{picked.help}</small>
         </div>}
-        <Field label="Username" icon={User} tag={picked ? 'Filled from role' : null}>
+        <Field label="Username" icon={User}>
           <input aria-label="Username" value={username} readOnly placeholder="Select a role first" autoComplete="username" tabIndex={-1} />
         </Field>
-        <Field label="Password" icon={Lock} tag={picked && info.default_passwords ? 'Filled from role' : null}>
+        <Field label="Password" icon={Lock}>
           <input aria-label="Password" ref={passwordBox} type={showPassword ? 'text' : 'password'} value={password}
             autoComplete="current-password" placeholder={picked ? 'Enter your password' : 'Select a role first'}
             disabled={!picked} onChange={e => setPassword(e.target.value)} required />

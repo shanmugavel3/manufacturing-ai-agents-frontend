@@ -310,7 +310,7 @@ export function Preventive() {
   const resource = useResource('/maintenance/pm');
   const [recording, setRecording] = useState(false);
   const [round, setRound] = useState(0);
-  return <><Panel title="Preventive maintenance recommendations" sub="From PM interval hours, risk, recurring failures and maintenance records — approval stays with the supervisor; nothing is scheduled automatically"
+  return <><Panel title="Preventive maintenance recommendations" sub="From PM interval hours, risk, recurring failures, breakdown patterns and maintenance records — approval stays with the supervisor; nothing is scheduled automatically"
     action={can('maintenance.record') && <button className="ag07-primary" onClick={() => setRecording(true)}>Record maintenance activity</button>}>
     <Loading resource={resource}>{rows => <Table columns={['Created', 'Machine', 'Recommendation', 'Basis', 'Source', 'Due', 'Status', 'Decision']}
       rows={rows.map(p => ({ id: p.id, cells: [fmt.time(p.created_at), p.machine_id, p.recommendation, <small>{Array.isArray(p.basis) ? p.basis.join('; ') : JSON.stringify(p.basis)}</small>,
@@ -391,14 +391,69 @@ export function ProductionImpact() {
 
 export function HealthReports({ openMachine }) {
   const resource = useResource('/maintenance/reports/health');
-  return <Loading resource={resource}>{d => <Panel title="Machine health report" sub={`Generated ${fmt.time(d.generated_at)}`}
+  return <><Loading resource={resource}>{d => <Panel title="Machine health report" sub={`Generated ${fmt.time(d.generated_at)}`}
     action={<button className="ag07-button" onClick={() => window.print()}>Print</button>}>
     <Table columns={['Machine', 'State', 'Risk', 'Completeness', 'Unplanned 7 d', 'Cycle (1 h)', 'Open tickets', 'Data gaps']}
       rows={d.machines.map(m => ({ id: m.machine_id, cells: [<button className="ag07-button" onClick={() => openMachine(m.machine_id)}>{m.machine_id}</button>, <State value={m.state} />,
         <Risk level={m.risk_level} score={m.risk_score} />, fmt.pct(m.data_completeness_pct), `${m.unplanned_downtime_7d_h} h`,
         m.cycle ? `${m.cycle.mean_s} s (${m.cycle.deviation_pct > 0 ? '+' : ''}${m.cycle.deviation_pct}%)` : '—', m.open_tickets.join(', ') || '—',
         <small>{m.data_gaps.join('; ') || 'None'}</small>] }))} />
-  </Panel>}</Loading>;
+  </Panel>}</Loading>
+  <DailyHealthSummaries openMachine={openMachine} /></>;
+}
+
+function DailyHealthSummaries({ openMachine }) {
+  const resource = useResource('/maintenance/reports/health/daily');
+  const [open, setOpen] = useState(null);
+  return <Panel title="Daily health summaries" sub="Made automatically by the Maintenance Agent once a day and sent to Maintenance, Production and Management">
+    <Loading resource={resource}>{rows => <>
+      <Table columns={['Day', 'Summary', 'Running', 'Down', 'Unknown', 'High / critical risk', 'Need attention', '']}
+        rows={rows.map(s => ({ id: s.day, cells: [s.day, <small>{s.headline}</small>, s.states.RUN, s.states.DOWN, s.states.UNKNOWN,
+          s.risk_levels.High + s.risk_levels.Critical, s.attention.length ? <Badge tone="warning">{s.attention.length}</Badge> : '0',
+          <button className="ag07-button" onClick={() => setOpen(open === s.day ? null : s.day)}>{open === s.day ? 'Hide' : 'Details'}</button>] }))}
+        empty="No daily summary yet. The first one is made at the next agent cycle after the configured hour." />
+      {open && (() => {
+        const s = rows.find(r => r.day === open);
+        return <><h3>Machines needing attention · {s.day}</h3>
+          <Table columns={['Machine', 'Name', 'Why']} rows={s.attention.map(a => ({ id: a.machine_id, cells: [
+            <button className="ag07-button" onClick={() => openMachine(a.machine_id)}>{a.machine_id}</button>, a.name, <small>{a.reasons.join('; ')}</small>] }))}
+            empty="No machine needed attention." />
+          <p className="ag07-note">Unplanned downtime (7 days) {s.unplanned_downtime_7d_h} h · {s.machines_with_data_gaps} machine(s) with data gaps{s.is_simulated ? ' · includes simulated data' : ''}</p></>;
+      })()}
+    </>}</Loading>
+  </Panel>;
+}
+
+export function Utilisation({ openMachine }) {
+  const [days, setDays] = useState(7);
+  const resource = useResource(`/maintenance/reports/utilisation?days=${days}`);
+  return <Loading resource={resource}>{d => {
+    const s = d.summary;
+    const chart = d.machines.filter(m => m.utilisation_pct != null || m.availability_pct != null);
+    return <>
+      <div className="ag07-filter-row"><div className="ag07-chip-row">{[1, 7, 14, 30, 90].map(n => <button key={n} aria-pressed={days === n} onClick={() => setDays(n)}>{n} d</button>)}</div></div>
+      <div className="ag07-metrics">
+        <Metric label="Average utilisation" value={s.avg_utilisation_pct != null ? `${s.avg_utilisation_pct}%` : '—'} detail={`${s.measured} of ${s.machines} machines reported`} Icon={Factory} />
+        <Metric label="Average availability" value={s.avg_availability_pct != null ? `${s.avg_availability_pct}%` : '—'} detail="Time minus recorded downtime" Icon={Timer} />
+        <Metric label={`Below ${d.floor_pct}% floor`} value={s.below_floor} detail="Utilisation under the configured floor" Icon={AlertTriangle} />
+        <Metric label="Unplanned downtime" value={`${s.unplanned_downtime_h} h`} detail={`${s.no_data} machine(s) with no data`} Icon={Wrench} />
+      </div>
+      <Panel title="Utilisation and availability by machine" sub={`Last ${d.days} day(s) · machines without data are left out of the chart, not shown as 0 or 100 %`}>
+        <div className="hub-chart" style={{ width: '100%', height: 260 }}><ResponsiveContainer width="100%" height="100%"><BarChart data={chart}>
+          <CartesianGrid strokeDasharray="3 3" vertical={false} /><XAxis dataKey="machine_id" /><YAxis domain={[0, 100]} unit="%" /><Tooltip /><Legend />
+          <ReferenceLine y={d.floor_pct} stroke="#E0611F" strokeDasharray="4 4" label={{ value: `Floor ${d.floor_pct}%`, position: 'insideTopLeft', fontSize: 11 }} />
+          <Bar dataKey="utilisation_pct" fill="#142039" name="Utilisation %" /><Bar dataKey="availability_pct" fill="rgba(20, 32, 57,.3)" name="Availability %" />
+        </BarChart></ResponsiveContainer></div>
+      </Panel>
+      <Panel title="Utilisation report" sub={`Generated ${fmt.time(d.generated_at)}`} action={<button className="ag07-button" onClick={() => window.print()}>Print</button>}>
+        <Table columns={['Machine', 'Line', 'State', 'Utilisation', 'Source', 'Availability', 'Planned down', 'Unplanned down', 'Stops', 'Data gaps']}
+          rows={d.machines.map(m => ({ id: m.machine_id, cells: [<button className="ag07-button" onClick={() => openMachine(m.machine_id)}>{m.machine_id}</button>, m.line, <State value={m.state} />,
+            m.utilisation_pct != null ? <span className={m.below_floor ? 'hub-sensor-out' : ''}>{m.utilisation_pct}%{m.below_floor ? ' ⚠' : ''}</span> : <span className="hub-na">not reported</span>,
+            <small>{m.utilisation_basis || '—'}{m.is_simulated && m.utilisation_basis !== 'Simulated' ? ' · Simulated' : ''}</small>, m.availability_pct != null ? `${m.availability_pct}%` : <span className="hub-na">no data</span>,
+            `${m.planned_downtime_h} h`, `${m.unplanned_downtime_h} h`, m.stop_events, <small>{m.data_gaps.join('; ') || 'None'}</small>] }))} />
+      </Panel>
+    </>;
+  }}</Loading>;
 }
 
 

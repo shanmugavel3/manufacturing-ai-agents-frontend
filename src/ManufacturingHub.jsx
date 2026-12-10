@@ -12,7 +12,7 @@ import { HubContext, ROUTE_EVENT, Tabs, TopProgress, WS_URL, hubRequest, markLou
 import { ControlCenter, Incidents, PlantOverview } from './hub/GeneralPages.jsx';
 import { QualityOverview, QualityRoutes } from './hub/QualityHubPages.jsx';
 import {
-  AlertPerformance, Abnormalities, Downtime, HealthReports, LiveMachines, MachineDrawer, MaintenanceOverview, Predictive, Preventive, ProductionImpact, Recurring, Tickets,
+  AlertPerformance, Abnormalities, Downtime, HealthReports, LiveMachines, MachineDrawer, MaintenanceOverview, Predictive, Preventive, ProductionImpact, Recurring, Tickets, Utilisation,
 } from './hub/MaintenancePages.jsx';
 import { AutomationLogs, DataSources, EmailSettings, Notifications, Settings, Simulator, Users } from './hub/AdminPages.jsx';
 import { IntegrationsPanel, ProductionImpactQuery, UnderperformingMachines } from './hub/IntegrationPages.jsx';
@@ -70,6 +70,7 @@ const AbnormalitiesPage = p => <Tabs page="m-abnormalities" tabs={[
 const ImpactPage = p => <><ProductionImpact {...p} /><ProductionImpactQuery /></>;
 const AnalyticsPage = p => <Tabs page="m-analytics" tabs={[
   { id: 'health', label: 'Machine health report', render: () => <HealthReports {...p} /> },
+  { id: 'utilisation', label: 'Utilisation report', render: () => <Utilisation {...p} /> },
   { id: 'downtime', label: 'Downtime analysis', render: () => <Downtime {...p} /> },
   { id: 'recurring', label: 'Recurring failures', render: () => <Recurring {...p} /> },
   { id: 'underperforming', label: 'Underperforming machines', render: () => <UnderperformingMachines openMachine={p.openMachine} /> },
